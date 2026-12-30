@@ -71,7 +71,7 @@ await waitForDesktop();
 const stylesheetLoaded = new Promise((resolve, reject) => {
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = "./static/APlayer-1.10.1/dist/APlayer.min.css";
+  stylesheet.href = "./static/APlayer-1.10.1/dist/APlayer.css";
   stylesheet.onload = resolve;
   stylesheet.onerror = () =>
     reject(new Error("APlayer stylesheet failed to load"));
@@ -80,7 +80,7 @@ const stylesheetLoaded = new Promise((resolve, reject) => {
 
 await Promise.all([
   stylesheetLoaded,
-  import("./APlayer-1.10.1/dist/APlayer.min.js?v=1.3.1"),
+  import("./APlayer-1.10.1/dist/APlayer.js?v=1.3.3"),
 ]);
 
 await waitForDesktop();
