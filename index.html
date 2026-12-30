@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- 浏览器标签上显示的网站标题 -->
     <title>开水的主页</title>
     <!-- 网站介绍 -->
@@ -13,38 +13,12 @@
     <!-- 浏览器标签上显示的图标 -->
     <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
     <!-- 样式文件 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="./static/style.css?v=1.2.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css"
+          integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
+    <link rel="stylesheet" href="./static/style.css?v=1.3.0">
     <link rel="stylesheet" href="./static/APlayer-1.10.1/dist/APlayer.min.css">
-
-    <!-- 自定义设置 -->
-    <style>
-        body {
-            /*背景图片URL 可使用随机图片API */
-            background-image: url("./static/images/bg.jpg");
-        }
-
-        .photo-bg {
-            /* 卡片左侧图片 */
-            background-image: url("./static/images/fbg.jpg");
-        }
-
-    </style>
-    <script>
-        // 音乐设置
-        let meting_music_api = "https://api.injahow.cn/meting/";    // meting api
-        let music_server = "netease";                               // 音乐服务: 网易云 netease 参见 meting api支持的服务
-        let music_type = "song";                                    // 歌曲类型: 歌单playlist 单首歌曲 song  专辑 album
-        let music_id = "1332752193";                                // 歌单ID或歌曲ID或者专辑ID 20173709 29732992
-        let music_order = "list";                                   // 音频循环顺序, 顺序播放: 'list', 随机播放: 'random'
-        let music_mini = false;                                     // mini模式 吸底模式开启后此选项实效 true / false
-        let music_fixed = false;                                    // 吸底模式
-        let music_volume = 0.2;                                     // 默认音量
-        let music_autoplay = false;                                 // 自动播放
-        let music_loop = "all";                                     // 音频循环播放, 可选值: 'all', 'one', 'none' , 分别为全部循环, 单曲循环, 不循环
-    </script>
-    <!-- end 自定义设置 -->
 </head>
 
 <body>
@@ -56,28 +30,25 @@
                 <h1>Kaish (开水)</h1>
                 <!-- 标题下的一段话 -->
                 <p>
-                    说太多不如沉默, 想太多我也会难过.
+                    说太多不如沉默, 想太多我也会难过
                 </p>
-                <!-- aplayer inner -->
-                <div id="aplayer-inner" class="aplayer"></div>
-                <!-- end aplayer inner -->
+                <div id="aplayer-inner"></div>
                 <ul class="social mt-1">
-                    <li><a href="https://qm.qq.com/q/IPmTb1ZWwe"><i class="fab fa-qq " aria-hidden="true"></i></a></li>
-                    <li><a href="https://github.com/kaishzz"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-                    <li><a href="https://steamcommunity.com/profiles/76561199267457975"><i class="fab fa-steam"
+                    <li><a href="https://qm.qq.com/q/IPmTb1ZWwe" aria-label="QQ"><i class="fab fa-qq" aria-hidden="true"></i></a></li>
+                    <li><a href="https://github.com/kaishzz" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+                    <li><a href="https://steamcommunity.com/profiles/76561199267457975" aria-label="Steam"><i class="fab fa-steam"
                                 aria-hidden="true"></i></a></li>
-                    <li><a href="https://t.me/kaishzz"><i class="fab fa-telegram" aria-hidden="true"></i></a></li>
-                    <li><a href="https://discord.com/users/977917095260061697"><i class="fab fa-discord"
+                    <li><a href="https://t.me/kaishzz" aria-label="Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a></li>
+                    <li><a href="https://discord.com/users/977917095260061697" aria-label="Discord"><i class="fab fa-discord"
                                 aria-hidden="true"></i></a></li>
-                    <li><a href="mailto:kaish@ikaish.com"><i class="fas fa-envelope"
+                    <li><a href="mailto:kaish@ikaish.com" aria-label="电子邮件"><i class="fas fa-envelope"
                                 aria-hidden="true"></i></a></li>
                 </ul>
 
                 <footer class="site-footer">
-                    <p class="site-motto">降低所有期待才会变得平静快乐.</p>
+                    <p class="site-motto">降低所有期待才会变得平静快乐</p>
                     <div class="beian-links">
-                        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2024344962号-2</a>
-                        <a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener noreferrer">粤公网安备44040202001858号</a>
+                        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2024344962号-4</a>
                     </div>
                 </footer>
             </div>
@@ -85,11 +56,8 @@
 
     </div>
 
-    <!-- aplayer -->
-    <div id="aplayer-fixed" class="aplayer"></div>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js"></script>
-    <script src="./static/APlayer-1.10.1/dist/APlayer.min.js"></script>
-    <!-- end_aplayer -->
-    <script src="./static/main.js"></script>
-
+    <div id="aplayer-fixed"></div>
+    <script src="./static/APlayer-1.10.1/dist/APlayer.min.js?v=1.3.0"></script>
+    <script type="module" src="./static/main.js?v=1.3.0"></script>
+</body>
 </html>

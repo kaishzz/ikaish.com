@@ -1,92 +1,87 @@
-$.ajax({
-  url: meting_music_api,
-  data: {
-    server: music_server,
-    type: music_type,
-    id: music_id,
-  },
-  dataType: "json",
-  success: function (audio) {
-    const bindVolumeDragFix = function (ap) {
-      if (!ap || !ap.template || !ap.template.volumeBarWrap || !ap.template.volumeBar) {
-        return;
-      }
+const metingUrl = new URL("https://api.injahow.cn/meting/");
+metingUrl.search = new URLSearchParams({
+  server: "netease",
+  type: "song",
+  id: "1332752193",
+});
 
-      const volumeBarWrap = ap.template.volumeBarWrap;
-      const volumeBar = ap.template.volumeBar;
+const response = await fetch(metingUrl);
+if (!response.ok) {
+  throw new Error(`Meting request failed (${response.status})`);
+}
 
-      const getClientY = function (event) {
-        if (event.touches && event.touches[0]) {
-          return event.touches[0].clientY;
-        }
-        if (event.changedTouches && event.changedTouches[0]) {
-          return event.changedTouches[0].clientY;
-        }
-        return event.clientY;
-      };
+const tracks = await response.json();
+if (!Array.isArray(tracks) || tracks.length === 0) {
+  throw new Error("Meting did not return playable tracks");
+}
 
-      const setVolumeByEvent = function (event) {
-        const clientY = getClientY(event);
-        if (typeof clientY !== "number") {
-          return;
-        }
+const endpoint = new URL(response.url);
 
-        const rect = volumeBar.getBoundingClientRect();
-        if (!rect.height) {
-          return;
-        }
+function metingAssetUrl(value, type) {
+  const url = new URL(value);
+  if (
+    url.origin !== metingUrl.origin ||
+    url.pathname !== endpoint.pathname ||
+    url.searchParams.get("type") !== type
+  ) {
+    throw new Error(`Invalid Meting ${type} URL`);
+  }
+  return url.href;
+}
 
-        let percentage = (rect.bottom - clientY) / rect.height;
-        percentage = Math.max(0, Math.min(1, percentage));
-        ap.volume(percentage);
-      };
+const audio = tracks.map((track) => {
+  if (
+    typeof track?.name !== "string" ||
+    typeof track.artist !== "string" ||
+    typeof track.url !== "string" ||
+    typeof track.pic !== "string" ||
+    typeof track.lrc !== "string"
+  ) {
+    throw new Error("Invalid Meting track");
+  }
+  return {
+    name: track.name,
+    artist: track.artist,
+    url: metingAssetUrl(track.url, "url"),
+    cover: metingAssetUrl(track.pic, "pic"),
+    lrc: metingAssetUrl(track.lrc, "lrc"),
+  };
+});
 
-      const onMove = function (event) {
-        event.preventDefault();
-        setVolumeByEvent(event);
-      };
+const fixed = false; // 吸底模式
+const mini = false; // 内嵌播放器的迷你模式
+const player = new APlayer({
+  container: document.getElementById(fixed ? "aplayer-fixed" : "aplayer-inner"),
+  audio,
+  fixed,
+  mini: fixed || mini,
+  listFolded: true,
+  volume: 0.2,
+  lrcType: 3,
+});
 
-      const onEnd = function (event) {
-        setVolumeByEvent(event);
-        volumeBarWrap.classList.remove("aplayer-volume-bar-wrap-active");
-        document.removeEventListener("mousemove", onMove);
-        document.removeEventListener("mouseup", onEnd);
-        document.removeEventListener("touchmove", onMove);
-        document.removeEventListener("touchend", onEnd);
-      };
+const { volumeBarWrap, volumeBar } = player.template;
 
-      const onStart = function (event) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        volumeBarWrap.classList.add("aplayer-volume-bar-wrap-active");
-        setVolumeByEvent(event);
-        document.addEventListener("mousemove", onMove);
-        document.addEventListener("mouseup", onEnd);
-        document.addEventListener("touchmove", onMove, { passive: false });
-        document.addEventListener("touchend", onEnd);
-      };
+function setVolume(event) {
+  if (!volumeBarWrap.hasPointerCapture(event.pointerId)) return;
 
-      volumeBarWrap.addEventListener("mousedown", onStart, true);
-      volumeBarWrap.addEventListener("touchstart", onStart, { capture: true, passive: false });
-    };
+  const { bottom, height } = volumeBar.getBoundingClientRect();
+  const ratio = (bottom - event.clientY) / height;
+  player.volume(Math.min(1, Math.max(0, ratio)));
+}
 
-    const ap = new APlayer({
-      container:
-        music_fixed === false
-          ? document.getElementById("aplayer-inner")
-          : document.getElementById("aplayer-fixed"),
-      audio: audio,
-      fixed: music_fixed === false ? false : true,
-      autoplay: music_autoplay,
-      order: music_order,
-      listFolded: true,
-      volume: music_volume,
-      mini: music_fixed === true ? true : music_mini,
-      lrcType: 3,
-      preload: "auto",
-      loop: music_loop,
-    });
+// Use viewport coordinates so the centered card's transform is included.
+volumeBarWrap.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
 
-    bindVolumeDragFix(ap);
-  },
+  event.preventDefault();
+  volumeBarWrap.setPointerCapture(event.pointerId);
+  volumeBarWrap.classList.add("aplayer-volume-bar-wrap-active");
+  setVolume(event);
+});
+
+volumeBarWrap.addEventListener("pointermove", setVolume);
+volumeBarWrap.addEventListener("pointerup", setVolume);
+volumeBarWrap.addEventListener("lostpointercapture", () => {
+  volumeBarWrap.classList.remove("aplayer-volume-bar-wrap-active");
 });
