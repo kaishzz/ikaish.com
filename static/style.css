@@ -3,10 +3,12 @@ body {
     font-size: 18px;
     color: #6c767d;
     background-color: #ebf1f5;
-    height: 100%;
 }
 
 body {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100svh;
     background-image: var(--page-image);
     background-attachment: fixed;
     background-repeat: no-repeat;
@@ -21,6 +23,8 @@ body {
     --panel-shadow: 0 18px 45px rgba(20, 28, 40, 0.24);
     --text-main: #1f2a37;
     --text-sub: #4b5563;
+    --footer-bottom-padding: max(12px, env(safe-area-inset-bottom));
+    --footer-height: calc(33px + var(--footer-bottom-padding));
 }
 
 body::before {
@@ -35,6 +39,7 @@ body::before {
 }
 
 #main {
+    align-self: center;
     z-index: 1;
 }
 
@@ -68,6 +73,15 @@ body::before {
     backdrop-filter: blur(10px);
 }
 
+#aplayer-fixed.aplayer-fixed,
+#aplayer-fixed .aplayer-body {
+    bottom: var(--footer-height);
+}
+
+#aplayer-fixed .aplayer-lrc {
+    bottom: calc(10px + var(--footer-height));
+}
+
 .aplayer-volume-bar-wrap {
     touch-action: none;
 }
@@ -97,12 +111,6 @@ p {
     border-radius: 0 20px 20px 0;
     background: var(--glass-bg);
     backdrop-filter: blur(10px);
-}
-
-.container {
-    position: relative;
-    top: 50%;
-    transform: translateY(-50%);
 }
 
 .social {
@@ -136,48 +144,55 @@ p {
 }
 
 .photo-bg {
-    background-image: url("./images/fbg.jpg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    position: relative;
+    overflow: hidden;
     border-radius: 20px 0 0 20px;
 }
 
-footer p {
-    font-size: 12px;
+.photo-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("./images/fbg.jpg") center / cover no-repeat;
+}
+
+@media (min-width: 992px) {
+    .photo-bg::before {
+        /* The colored background starts at row 151 of the 850 × 1202 image. */
+        --image-height: 1202;
+        --image-cut: 151;
+        bottom: auto;
+        width: 100%;
+        aspect-ratio: 850 / var(--image-height);
+        min-height: calc(100% * var(--image-height) / (var(--image-height) - var(--image-cut)));
+        background-position: center top;
+        transform: translateY(calc(-100% * var(--image-cut) / var(--image-height)));
+    }
 }
 
 .site-footer {
-    margin-top: 12px;
-}
-
-.site-motto {
-    margin-bottom: 8px;
-}
-
-.beian-links {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
+    position: relative;
+    min-height: var(--footer-height);
+    padding: 8px 12px var(--footer-bottom-padding);
+    text-align: center;
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 17px;
 }
 
-.beian-links a {
-    color: #355b8a;
+.site-footer a {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--glass-bg-strong);
+    color: var(--text-main);
     text-decoration: none;
 }
 
-.beian-links a:hover {
-    color: #1f4473;
+.site-footer a:hover {
     text-decoration: underline;
 }
 
 @media (max-width: 1199px) {
-    body {
-        min-height: 600px;
-    }
-
     h1 {
         font-size: 24px;
     }
@@ -202,15 +217,17 @@ footer p {
 
 @media(max-width:991px) {
     .photo-bg {
-        background-position: top;
         min-height: calc(90vh - 440px);
+    }
+
+    .photo-bg::before {
+        background-position: center top;
     }
 }
 
 @media(max-width: 767px) {
     html,
     body {
-        min-height: 100svh;
         overscroll-behavior-y: none;
     }
 
@@ -222,12 +239,6 @@ footer p {
 
     body::before {
         display: none;
-    }
-
-    .container {
-        position: relative;
-        top: 0;
-        transform: translateY(0);
     }
 
     #main.container {
@@ -272,14 +283,6 @@ footer p {
     #aplayer-fixed {
         display: none;
     }
-
-    .site-footer {
-        margin-top: 14px;
-    }
-
-    .beian-links {
-        gap: 8px;
-    }
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
@@ -293,13 +296,12 @@ footer p {
     }
 
     #main.container {
-        min-height: 100svh;
         display: flex;
         align-items: center;
         justify-content: center;
         box-sizing: border-box;
         padding-top: max(12px, env(safe-area-inset-top));
-        padding-bottom: max(12px, env(safe-area-inset-bottom));
+        padding-bottom: 12px;
         padding-left: 12px;
         padding-right: 12px;
     }
@@ -311,6 +313,9 @@ footer p {
 
     .photo-bg {
         height: clamp(132px, 20svh, 176px);
+    }
+
+    .photo-bg::before {
         background-position: center 18%;
     }
 
@@ -323,22 +328,8 @@ footer p {
         margin-bottom: 0.4em;
     }
 
-    p,
-    footer p {
+    p {
         font-size: 13px;
         line-height: 1.55;
-    }
-
-    .site-footer {
-        margin-top: 10px;
-    }
-
-    .site-motto {
-        margin-bottom: 4px;
-    }
-
-    .beian-links {
-        font-size: 11px;
-        line-height: 1.35;
     }
 }

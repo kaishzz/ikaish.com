@@ -70,7 +70,6 @@ function setVolume(event) {
   player.volume(Math.min(1, Math.max(0, ratio)));
 }
 
-// Use viewport coordinates so the centered card's transform is included.
 volumeBarWrap.addEventListener("pointerdown", (event) => {
   if (!event.isPrimary || event.button !== 0) return;
 
