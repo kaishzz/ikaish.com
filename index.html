@@ -4,8 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy"
-          content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src https://cdn.jsdelivr.net; connect-src https://api.injahow.cn/meting/; img-src 'self' https://api.injahow.cn/meting/ https://p3.music.126.net; media-src https://api.injahow.cn/meting/ https://*.music.126.net">
+    <meta
+        http-equiv="Content-Security-Policy"
+        content="
+            default-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            script-src 'self';
+            style-src 'self' https://cdn.jsdelivr.net;
+            style-src-attr 'unsafe-inline';
+            font-src https://cdn.jsdelivr.net;
+            connect-src https://api.injahow.cn/meting/;
+            img-src 'self' https://api.injahow.cn/meting/ https://p3.music.126.net;
+            media-src https://api.injahow.cn/meting/ https://*.music.126.net
+        "
+    >
     <!-- 浏览器标签上显示的网站标题 -->
     <title>开水的主页</title>
     <!-- 网站介绍 -->
@@ -15,10 +28,18 @@
     <!-- 浏览器标签上显示的图标 -->
     <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
     <!-- 样式文件 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
-          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css"
-          integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+        crossorigin="anonymous"
+    >
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css"
+        integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm"
+        crossorigin="anonymous"
+    >
     <link rel="stylesheet" href="./static/style.css?v=1.3.4">
 </head>
 
@@ -35,15 +56,36 @@
                 </p>
                 <div id="aplayer-inner" hidden></div>
                 <ul class="social mt-1">
-                    <li><a href="https://qm.qq.com/q/IPmTb1ZWwe" aria-label="QQ"><i class="fab fa-qq" aria-hidden="true"></i></a></li>
-                    <li><a href="https://github.com/kaishzz" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-                    <li><a href="https://steamcommunity.com/profiles/76561199267457975" aria-label="Steam"><i class="fab fa-steam"
-                                aria-hidden="true"></i></a></li>
-                    <li><a href="https://t.me/kaishzz" aria-label="Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a></li>
-                    <li><a href="https://discord.com/users/977917095260061697" aria-label="Discord"><i class="fab fa-discord"
-                                aria-hidden="true"></i></a></li>
-                    <li><a href="mailto:kaish@ikaish.com" aria-label="电子邮件"><i class="fas fa-envelope"
-                                aria-hidden="true"></i></a></li>
+                    <li>
+                        <a href="https://qm.qq.com/q/IPmTb1ZWwe" aria-label="QQ">
+                            <i class="fab fa-qq" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/kaishzz" aria-label="GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://steamcommunity.com/profiles/76561199267457975" aria-label="Steam">
+                            <i class="fab fa-steam" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://t.me/kaishzz" aria-label="Telegram">
+                            <i class="fab fa-telegram" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://discord.com/users/977917095260061697" aria-label="Discord">
+                            <i class="fab fa-discord" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:kaish@ikaish.com" aria-label="电子邮件">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>

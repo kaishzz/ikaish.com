@@ -2,7 +2,9 @@ const desktop = matchMedia("(width > 767px)");
 
 async function waitForDesktop() {
   while (!desktop.matches) {
-    await new Promise((resolve) => desktop.addEventListener("change", resolve, { once: true }));
+    await new Promise((resolve) =>
+      desktop.addEventListener("change", resolve, { once: true })
+    );
   }
 }
 
@@ -71,7 +73,11 @@ const stylesheetLoaded = new Promise((resolve, reject) => {
   stylesheet.onerror = () => reject(new Error("APlayer stylesheet failed to load"));
   document.head.append(stylesheet);
 });
-await Promise.all([stylesheetLoaded, import("./APlayer-1.10.1/dist/APlayer.min.js?v=1.3.1")]);
+await Promise.all([
+  stylesheetLoaded,
+  import("./APlayer-1.10.1/dist/APlayer.min.js?v=1.3.1"),
+]);
+
 await waitForDesktop();
 
 const container = document.getElementById("aplayer-inner");

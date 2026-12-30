@@ -43,23 +43,23 @@ body::before {
     z-index: 1;
 }
 
-/*定义滚动条高宽及背景 高宽分别对应横竖滚动条的尺寸*/
+/* 定义滚动条高宽及背景 高宽分别对应横竖滚动条的尺寸 */
 ::-webkit-scrollbar {
     width: 5px;
-    background-color: #F5F5F5;
+    background-color: #f5f5f5;
 }
 
-/*定义滚动条轨道 内阴影+圆角*/
+/* 定义滚动条轨道 内阴影 + 圆角 */
 ::-webkit-scrollbar-track {
     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
     border-radius: 10px;
-    background-color: #F5F5F5;
+    background-color: #f5f5f5;
 }
 
-/*定义滑块 内阴影+圆角*/
+/* 定义滑块 内阴影 + 圆角 */
 ::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
     background-color: #555;
 }
 
@@ -80,7 +80,7 @@ body::before {
 h1 {
     color: var(--text-main);
     font-size: 36px;
-    margin-bottom: .5em;
+    margin-bottom: 0.5em;
 }
 
 p {
@@ -126,7 +126,7 @@ p {
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.55);
     box-shadow: 0 6px 15px rgba(22, 32, 45, 0.13);
-    transition: all .2s ease;
+    transition: all 0.2s ease;
 }
 
 .social i:hover {
@@ -197,7 +197,7 @@ p {
     }
 
     .card {
-        padding: 50px 50px 0px;
+        padding: 50px 50px 0;
         border-radius: 0 18px 18px 0;
     }
 
@@ -206,7 +206,7 @@ p {
     }
 }
 
-@media(max-width:991px) {
+@media (max-width: 991px) {
     .photo-bg {
         min-height: calc(90vh - 440px);
     }
@@ -216,7 +216,7 @@ p {
     }
 }
 
-@media(max-width: 767px) {
+@media (max-width: 767px) {
     html,
     body {
         overscroll-behavior-y: none;
