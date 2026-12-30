@@ -1,11 +1,23 @@
-const metingUrl = new URL("https://api.injahow.cn/meting/");
-metingUrl.search = new URLSearchParams({
-  server: "netease",
+const desktop = matchMedia("(width > 767px)");
+
+async function waitForDesktop() {
+  while (!desktop.matches) {
+    await new Promise((resolve) => desktop.addEventListener("change", resolve, { once: true }));
+  }
+}
+
+await waitForDesktop();
+
+const endpoint = new URL("https://api.injahow.cn/meting/");
+const server = "netease";
+const songUrl = new URL(endpoint);
+songUrl.search = new URLSearchParams({
+  server,
   type: "song",
   id: "1332752193",
 });
 
-const response = await fetch(metingUrl);
+const response = await fetch(songUrl, { redirect: "error" });
 if (!response.ok) {
   throw new Error(`Meting request failed (${response.status})`);
 }
@@ -15,18 +27,19 @@ if (!Array.isArray(tracks) || tracks.length === 0) {
   throw new Error("Meting did not return playable tracks");
 }
 
-const endpoint = new URL(response.url);
-
 function metingAssetUrl(value, type) {
   const url = new URL(value);
+  const id = url.searchParams.get("id");
   if (
-    url.origin !== metingUrl.origin ||
+    url.origin !== endpoint.origin ||
     url.pathname !== endpoint.pathname ||
-    url.searchParams.get("type") !== type
+    url.searchParams.get("server") !== server ||
+    url.searchParams.get("type") !== type ||
+    !/^\d+$/.test(id ?? "")
   ) {
     throw new Error(`Invalid Meting ${type} URL`);
   }
-  return url.href;
+  return `${endpoint}?${new URLSearchParams({ server, type, id })}`;
 }
 
 const audio = tracks.map((track) => {
@@ -48,26 +61,41 @@ const audio = tracks.map((track) => {
   };
 });
 
-const fixed = false; // 吸底模式
-const mini = false; // 内嵌播放器的迷你模式
-const player = new APlayer({
-  container: document.getElementById(fixed ? "aplayer-fixed" : "aplayer-inner"),
+await waitForDesktop();
+
+const stylesheetLoaded = new Promise((resolve, reject) => {
+  const stylesheet = document.createElement("link");
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = "./static/APlayer-1.10.1/dist/APlayer.min.css";
+  stylesheet.onload = resolve;
+  stylesheet.onerror = () => reject(new Error("APlayer stylesheet failed to load"));
+  document.head.append(stylesheet);
+});
+await Promise.all([stylesheetLoaded, import("./APlayer-1.10.1/dist/APlayer.min.js?v=1.3.1")]);
+await waitForDesktop();
+
+const container = document.getElementById("aplayer-inner");
+container.hidden = false;
+const player = new window.APlayer({
+  container,
   audio,
-  fixed,
-  mini: fixed || mini,
   listFolded: true,
   volume: 0.2,
   lrcType: 3,
 });
 
+desktop.addEventListener("change", (event) => {
+  container.hidden = !event.matches;
+  if (container.hidden) player.pause();
+});
+
 const { volumeBarWrap, volumeBar } = player.template;
 
 function setVolume(event) {
-  if (!volumeBarWrap.hasPointerCapture(event.pointerId)) return;
+  if (container.hidden || !volumeBarWrap.hasPointerCapture(event.pointerId)) return;
 
   const { bottom, height } = volumeBar.getBoundingClientRect();
-  const ratio = (bottom - event.clientY) / height;
-  player.volume(Math.min(1, Math.max(0, ratio)));
+  player.volume((bottom - event.clientY) / height);
 }
 
 volumeBarWrap.addEventListener("pointerdown", (event) => {
