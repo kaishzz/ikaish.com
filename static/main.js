@@ -1,4 +1,6 @@
 const desktop = matchMedia("(width > 767px)");
+const endpoint = new URL("https://api.injahow.cn/meting/");
+const server = "netease";
 
 async function waitForDesktop() {
   while (!desktop.matches) {
@@ -8,29 +10,16 @@ async function waitForDesktop() {
   }
 }
 
-await waitForDesktop();
-
-const endpoint = new URL("https://api.injahow.cn/meting/");
-const server = "netease";
-const songUrl = new URL(endpoint);
-songUrl.search = new URLSearchParams({
-  server,
-  type: "song",
-  id: "1332752193",
-});
-
-const response = await fetch(songUrl, { redirect: "error" });
-if (!response.ok) {
-  throw new Error(`Meting request failed (${response.status})`);
+function metingUrl(type, id) {
+  const url = new URL(endpoint);
+  url.search = new URLSearchParams({ server, type, id });
+  return url;
 }
 
-const tracks = await response.json();
-if (!Array.isArray(tracks) || tracks.length === 0) {
-  throw new Error("Meting did not return playable tracks");
-}
-
-function metingAssetUrl(value, type) {
-  const url = new URL(value);
+// Rebuild asset URLs from validated fields so APlayer only receives
+// canonical URLs.
+function metingAssetUrl(rawUrl, type) {
+  const url = new URL(rawUrl);
   const id = url.searchParams.get("id");
   if (
     url.origin !== endpoint.origin ||
@@ -41,7 +30,21 @@ function metingAssetUrl(value, type) {
   ) {
     throw new Error(`Invalid Meting ${type} URL`);
   }
-  return `${endpoint}?${new URLSearchParams({ server, type, id })}`;
+  return metingUrl(type, id).href;
+}
+
+await waitForDesktop();
+
+const response = await fetch(metingUrl("song", "1332752193"), {
+  redirect: "error",
+});
+if (!response.ok) {
+  throw new Error(`Meting request failed (${response.status})`);
+}
+
+const tracks = await response.json();
+if (!Array.isArray(tracks) || tracks.length === 0) {
+  throw new Error("Meting did not return playable tracks");
 }
 
 const audio = tracks.map((track) => {
@@ -70,9 +73,11 @@ const stylesheetLoaded = new Promise((resolve, reject) => {
   stylesheet.rel = "stylesheet";
   stylesheet.href = "./static/APlayer-1.10.1/dist/APlayer.min.css";
   stylesheet.onload = resolve;
-  stylesheet.onerror = () => reject(new Error("APlayer stylesheet failed to load"));
+  stylesheet.onerror = () =>
+    reject(new Error("APlayer stylesheet failed to load"));
   document.head.append(stylesheet);
 });
+
 await Promise.all([
   stylesheetLoaded,
   import("./APlayer-1.10.1/dist/APlayer.min.js?v=1.3.1"),
@@ -98,7 +103,12 @@ desktop.addEventListener("change", (event) => {
 const { volumeBarWrap, volumeBar } = player.template;
 
 function setVolume(event) {
-  if (container.hidden || !volumeBarWrap.hasPointerCapture(event.pointerId)) return;
+  if (
+    container.hidden ||
+    !volumeBarWrap.hasPointerCapture(event.pointerId)
+  ) {
+    return;
+  }
 
   const { bottom, height } = volumeBar.getBoundingClientRect();
   player.volume((bottom - event.clientY) / height);

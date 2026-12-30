@@ -8,6 +8,7 @@ body {
 body {
     display: grid;
     grid-template-rows: 1fr auto;
+    min-height: 100vh;
     min-height: 100svh;
     background-image: var(--page-image);
     background-attachment: fixed;
@@ -32,31 +33,41 @@ body::before {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 12% 12%, rgba(255, 255, 255, 0.28), transparent 35%),
-        radial-gradient(circle at 88% 86%, rgba(140, 185, 255, 0.22), transparent 40%);
+        radial-gradient(
+            circle at 12% 12%,
+            rgba(255, 255, 255, 0.28),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 88% 86%,
+            rgba(140, 185, 255, 0.22),
+            transparent 40%
+        );
     pointer-events: none;
     z-index: 0;
 }
 
 #main {
     align-self: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
     z-index: 1;
 }
 
-/* 定义滚动条高宽及背景 高宽分别对应横竖滚动条的尺寸 */
+/* 滚动条 */
 ::-webkit-scrollbar {
     width: 5px;
     background-color: #f5f5f5;
 }
 
-/* 定义滚动条轨道 内阴影 + 圆角 */
+/* 滚动条轨道 */
 ::-webkit-scrollbar-track {
     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
     border-radius: 10px;
     background-color: #f5f5f5;
 }
 
-/* 定义滑块 内阴影 + 圆角 */
+/* 滚动条滑块 */
 ::-webkit-scrollbar-thumb {
     border-radius: 10px;
     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
@@ -105,13 +116,14 @@ p {
 }
 
 .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
     padding-left: 0;
 }
 
 .social li {
     list-style: none;
-    float: left;
-    margin-right: 15px;
 }
 
 .social i {
@@ -126,7 +138,7 @@ p {
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.55);
     box-shadow: 0 6px 15px rgba(22, 32, 45, 0.13);
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .social i:hover {
@@ -144,7 +156,7 @@ p {
     content: "";
     position: absolute;
     inset: 0;
-    background: url("./images/fbg.jpg") center / cover no-repeat;
+    background: url("./images/fbg.jpg") center 20% / cover no-repeat;
 }
 
 @media (min-width: 992px) {
@@ -155,9 +167,14 @@ p {
         bottom: auto;
         width: 100%;
         aspect-ratio: 850 / var(--image-height);
-        min-height: calc(100% * var(--image-height) / (var(--image-height) - var(--image-cut)));
+        min-height: calc(
+            100% * var(--image-height) /
+                (var(--image-height) - var(--image-cut))
+        );
         background-position: center top;
-        transform: translateY(calc(-100% * var(--image-cut) / var(--image-height)));
+        transform: translateY(
+            calc(-100% * var(--image-cut) / var(--image-height))
+        );
     }
 }
 
@@ -200,19 +217,22 @@ p {
         padding: 50px 50px 0;
         border-radius: 0 18px 18px 0;
     }
-
-    .photo-bg {
-        min-height: calc(100vh - 500px);
-    }
 }
 
 @media (max-width: 991px) {
-    .photo-bg {
-        min-height: calc(90vh - 440px);
+    .my-card {
+        border-radius: 18px;
     }
 
-    .photo-bg::before {
-        background-position: center top;
+    .photo-bg {
+        aspect-ratio: 850 / 380;
+        /* 避免矮视口下图片过高，上限不低于 180px */
+        max-height: max(180px, 42vh);
+        border-radius: 18px 18px 0 0;
+    }
+
+    .card {
+        border-radius: 0 0 18px 18px;
     }
 }
 
@@ -235,34 +255,19 @@ p {
     #main.container {
         max-width: 420px;
         margin: 0 auto;
-    }
-
-    .photo-bg {
-        height: 180px;
-        border-radius: 18px 18px 0 0;
+        padding-top: 12px;
+        padding-bottom: 12px;
     }
 
     .card {
         padding: 20px;
-        border-radius: 0 0 18px 18px;
         background: rgba(255, 255, 255, 0.9);
         backdrop-filter: none;
     }
 
-    .my-card {
-        border-radius: 18px;
-    }
-
     .social {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
+        gap: 10px;
         margin-bottom: 10px;
-    }
-
-    .social li {
-        float: none;
-        margin-right: 12px;
     }
 
     .social i {
@@ -273,7 +278,8 @@ p {
 
 @media (max-width: 767px) and (orientation: portrait) {
     html {
-        background: #9aafc6 var(--page-image) center center / cover no-repeat fixed;
+        background:
+            #9aafc6 var(--page-image) center center / cover no-repeat fixed;
     }
 
     body {
@@ -295,14 +301,6 @@ p {
     #main .my-card {
         width: 100%;
         margin: 0;
-    }
-
-    .photo-bg {
-        height: clamp(132px, 20svh, 176px);
-    }
-
-    .photo-bg::before {
-        background-position: center 18%;
     }
 
     .card {
